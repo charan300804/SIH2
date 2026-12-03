@@ -1,42 +1,44 @@
-# 🏭 ComminuTech AI - Mining Comminution Optimization Platform
+# ComminuTech AI — Mining Comminution Optimization Platform
 
-[![Next.js](https://img.shields.io/badge/Next.js-15.0-black?logo=next.js&style=for-the-badge)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19.0-blue?logo=react&style=for-the-badge)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?logo=typescript&style=for-the-badge)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind--CSS-4.0-38B2AC?logo=tailwind-css&style=for-the-badge)](https://tailwindcss.com/)
-[![Firebase](https://img.shields.io/badge/Firebase-Studio-FFCA28?logo=firebase&style=for-the-badge)](https://firebase.google.com/)
-[![Google Genkit AI](https://img.shields.io/badge/Genkit--AI-Empowered-4285F4?logo=google-cloud&style=for-the-badge)](https://firebase.google.com/docs/genkit)
+[![Next.js](https://img.shields.io/badge/Next.js-13.5-black?logo=next.js&style=for-the-badge)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-18.2-blue?logo=react&style=for-the-badge)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.2-blue?logo=typescript&style=for-the-badge)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.3-38B2AC?logo=tailwind-css&style=for-the-badge)](https://tailwindcss.com/)
+[![Supabase](https://img.shields.io/badge/Supabase-Postgres-3ECF8E?logo=supabase&style=for-the-badge)](https://supabase.com/)
 
-ComminuTech AI is a production-grade, AI-driven web platform designed to optimize energy usage, operational stability, and predictive maintenance in mining comminution systems. By leveraging IoT sensor simulations, digital twins, and blockchain-style security protocols, the application streamlines the heavy crushing and grinding operations of modern mining.
-
----
-
-## 🌟 Key Features
-
-- **📊 Real-Time Operations Control**: Live dashboard monitoring SAG Mills, Ball Mills, HPGR, and Crushers with sub-second sensor updates.
-- **⚡ Energy Optimization Engine**: AI-driven models that suggest power saving opportunities, aiming for a 5-10% overall reduction.
-- **🛡️ Blockchain-Backed Logs**: Tamper-proof audit trails for sensor configurations and equipment override logs.
-- **🔧 Predictive Maintenance**: Real-time GAD and PHQ anomaly detection to predict liner wear, bearing fatigue, and overload states.
-- **🤖 Genkit AI Chat Assistant**: Expert AI counselor to assist operators with safety manuals and machinery troubleshooting.
+ComminuTech AI is an AI-driven mining comminution optimization platform designed to monitor energy consumption, equipment health, predictive maintenance, ESG compliance, and blockchain-backed ore traceability across crushing and grinding operations.
 
 ---
 
-## 🏗️ Technical Architecture
+## Key Modules & Dashboards
 
-- **Frontend**: Next.js (App Router), TypeScript, and Tailwind CSS.
-- **Backend & DB**: Firebase Auth, Cloud Firestore, and Firebase App Hosting.
-- **AI Integration**: Google Genkit SDK with Gemini 1.5 Pro.
-- **Charts**: Recharts for dynamic time-series power consumption and efficiency monitoring.
+- **Overview Dashboard**: Real-time summary of fleet status, active alerts, energy efficiency, and renewable energy share.
+- **Energy Optimization**: Power consumption trends, renewable mix (grid/solar/wind), and per-equipment energy cost tracking.
+- **Equipment Health**: Live IoT sensor telemetry (vibration, temperature, power, pressure, flow) across SAG Mills, Ball Mills, Crushers, HPGR, and Stirred Mills.
+- **AI Autonomous Optimization**: Parameter tuning recommendations (mill speed, crusher gaps, water addition, feed rate) with predicted vs. actual gain metrics.
+- **Predictive Maintenance**: Failure probability scoring and severity classification (`BEARING_WEAR`, `LINER_WEAR`, `OVERLOAD`, `LUBRICATION`, `ELECTRICAL`) with alert acknowledgement.
+- **Blockchain Ore Traceability**: Immutable ore batch tracking (`EXTRACTED -> IN_TRANSIT -> PROCESSING -> PROCESSED`) and ethical sourcing verification.
+- **Sustainability & ESG**: Water recycling, CO2 emissions tracking, dust monitoring, and ESG compliance scoring.
 
 ---
 
-## 🚀 Getting Started
+## Tech Stack
+
+- **Frontend**: Next.js 13 (App Router), React 18, TypeScript, Tailwind CSS
+- **Database & Client**: Supabase (`@supabase/supabase-js`)
+- **Visualization & Icons**: Recharts, Lucide React
+
+See [PLATFORM_DOCUMENTATION.md](./PLATFORM_DOCUMENTATION.md) and [SETUP_GUIDE.md](./SETUP_GUIDE.md) for detailed module documentation.
+
+---
+
+## Getting Started
 
 ### Prerequisites
-- Node.js (v18.0.0 or higher)
-- Firebase Account
+- Node.js 18+
+- A Supabase project
 
-### Setup Instructions
+### Setup
 1. Clone the repository:
    ```bash
    git clone https://github.com/charan300804/SIH2.git
@@ -46,19 +48,13 @@ ComminuTech AI is a production-grade, AI-driven web platform designed to optimiz
    ```bash
    npm install
    ```
-3. Configure Environment Variables:
-   Create a `.env` file in the root directory:
-   ```env
-   NEXT_PUBLIC_FIREBASE_API_KEY=your_key
-   NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_auth_domain
-   NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
-   NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your_storage_bucket
-   NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
-   NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
-   GEMINI_API_KEY=your_gemini_key
+3. Configure environment variables:
+   ```bash
+   cp .env.example .env.local
    ```
-4. Run locally:
+   Fill in your `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in `.env.local`.
+4. Start the development server:
    ```bash
    npm run dev
    ```
-   Open [http://localhost:3000](http://localhost:3000) to view the application in your browser.
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
